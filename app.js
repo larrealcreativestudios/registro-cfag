@@ -9,7 +9,6 @@
 
   const TEXTOS = {
     en: {
-      anfitrion: "by Central Florida Advisor Group",
       titulo: "Register your attendance",
       nombre: "Your first and last name",
       acompanante: "Your guest's first and last name",
@@ -28,7 +27,6 @@
       invitado: "Guest",
     },
     es: {
-      anfitrion: "de Central Florida Advisor Group",
       titulo: "Registra tu asistencia",
       nombre: "Tu nombre y apellido",
       acompanante: "Nombre y apellido de tu acompañante",
@@ -67,13 +65,6 @@
       const segunda = exito.duplicado ? t("duplicadoTexto") : exito.otro && t("invitado") + ": " + exito.otro;
       $("exito-nombres").textContent = [exito.yo, segunda].filter(Boolean).join("\n");
     }
-    let fecha = "";
-    if (C.EVENTO_FECHA) {
-      fecha = new Date(C.EVENTO_FECHA + "T12:00:00").toLocaleDateString(idioma === "es" ? "es-US" : "en-US", { dateStyle: "long" });
-    }
-    const detalles = [fecha, C.EVENTO_LUGAR].filter(Boolean).join(" · ");
-    $("detalles").textContent = detalles;
-    $("detalles").hidden = !detalles;
   }
 
   document.querySelectorAll("[data-idioma]").forEach((b) => b.addEventListener("click", () => {
@@ -82,11 +73,7 @@
     pintar();
   }));
 
-  $("evento").textContent = C.EVENTO_NOMBRE;
-  if (C.LOGO) {
-    $("logo").onload = () => { $("logo").hidden = false; $("marca").hidden = true; };
-    $("logo").src = C.LOGO;
-  }
+  $("lugar").textContent = C.EVENTO_LUGAR;
   pintar();
 
   const limpiar = (texto) => texto.trim().replace(/\s+/g, " ");

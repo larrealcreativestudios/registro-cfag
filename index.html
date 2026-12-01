@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#14130f">
+<meta name="theme-color" content="#00081f">
 <title>Christmas Party · Central Florida Advisor Group</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <main>
@@ -18,14 +18,14 @@
     <button type="button" data-idioma="es" lang="es">Español</button>
   </nav>
   <header>
-    <img id="logo" alt="Central Florida Advisor Group" hidden>
-    <p id="marca">Central Florida <span>Advisor Group</span></p>
-    <h1 id="evento">Christmas Party</h1>
-    <p id="anfitrion" data-t="anfitrion"></p>
-    <p id="detalles" hidden></p>
+    <img class="portada" src="assets/portada.jpg" width="1080" height="655" alt="">
+    <h1 id="evento" class="solo-lectores">Christmas Party celebration</h1>
+    <p class="celebration" aria-hidden="true">celebration</p>
   </header>
 
-  <section class="tarjeta">
+  <p id="lugar" class="lugar"></p>
+
+  <section class="registro">
     <form id="formulario" novalidate>
       <h2 data-t="titulo"></h2>
 
@@ -49,8 +49,10 @@
       <button id="otro" type="button" class="secundario" data-t="otro"></button>
     </div>
   </section>
+
+  <img id="logo" src="assets/logo-cfag.png" width="600" height="306" alt="Central Florida Advisor Group (CFAG)">
 </main>
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

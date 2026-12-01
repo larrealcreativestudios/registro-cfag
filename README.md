@@ -4,6 +4,7 @@ Registro de asistencia para eventos de Central Florida Advisor Group.
 Los invitados escanean un QR y escriben su nombre y el de su acompañante.
 
 - `index.html`, `styles.css`, `app.js`: página en inglés y español (GitHub Pages).
+- `assets/`: portada (arte de la invitación) y logo de CFAG.
 - `config.js`: nombre, fecha y lugar del evento, y conexión a Supabase.
 - `supabase/schema.sql`: tabla y reglas de seguridad.
 

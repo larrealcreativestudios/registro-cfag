@@ -1,73 +1,76 @@
+/* Colores tomados de la invitación. */
 :root {
-  --fondo: #14130f;
-  --mostaza: #d4a62a;
-  --mostaza-claro: #e8c04f;
-  --papel: #fffdf7;
-  --tinta: #1c1a14;
-  --gris: #6b665a;
+  --noche: #00081f;
+  --azul-hondo: #000d50;
+  --azul: #0b5fd9;
+  --azul-luz: #2e81ff;
+  --blanco: #ffffff;
+  --plata: #c3cbe0;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+html { background: var(--noche); }
 body {
-  margin: 0;
-  min-height: 100vh;
-  min-height: 100dvh;
-  background: radial-gradient(circle at 50% -10%, #4a3c12 0%, var(--fondo) 55%);
-  background-color: var(--fondo);
-  color: var(--papel);
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column;
+  color: var(--blanco); text-align: center;
   font: 400 16px/1.5 "Red Hat Text", system-ui, sans-serif;
 }
-main { max-width: 440px; margin: 0 auto; padding: 32px 20px 40px; }
-header { text-align: center; margin-bottom: 24px; }
-#logo { max-width: 220px; max-height: 110px; margin: 0 auto 16px; display: block; }
-#marca {
-  margin: 0 0 16px; font: 700 13px/1.4 "Red Hat Display", system-ui, sans-serif;
-  letter-spacing: .16em; text-transform: uppercase;
+main { width: 100%; max-width: 480px; margin: 0 auto; padding-bottom: 18px; flex: 1; position: relative; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.idiomas { position: absolute; top: 12px; right: 12px; z-index: 1; display: flex; gap: 6px; }
+.idiomas button {
+  width: auto; padding: 6px 12px; border: 1px solid rgb(255 255 255 / .55); border-radius: 999px;
+  background: rgb(0 8 31 / .75); color: var(--blanco); font: 500 13px "Red Hat Text", system-ui, sans-serif;
 }
-#marca span { display: block; color: var(--mostaza-claro); }
-h1 { margin: 0; font: 900 32px/1.15 "Red Hat Display", system-ui, sans-serif; text-wrap: balance; }
-#anfitrion { margin: 8px 0 0; font-size: 15px; }
-#detalles { margin: 10px 0 0; color: var(--mostaza-claro); font-weight: 500; }
-.tarjeta {
-  background: var(--papel); color: var(--tinta); border-radius: 18px;
-  border-top: 6px solid var(--mostaza); padding: 24px 20px;
-  box-shadow: 0 20px 50px rgb(0 0 0 / .35);
+.idiomas button[aria-pressed="true"] { background: var(--blanco); border-color: var(--blanco); color: var(--noche); }
+
+.portada {
+  display: block; width: 100%; height: auto;
+  -webkit-mask-image: linear-gradient(#000 97.5%, transparent);
+  mask-image: linear-gradient(#000 97.5%, transparent);
 }
-h2 { margin: 0 0 18px; font: 700 20px/1.3 "Red Hat Display", system-ui, sans-serif; }
-label { display: block; margin: 0 0 6px; font-weight: 700; font-size: 14px; }
+
+.celebration {
+  width: max-content; margin: 0 auto 8px; padding: 0 0 4px .55em;
+  border-bottom: 2px solid var(--plata);
+  font: 700 clamp(16px, 4.8vw, 22px)/1.2 "Red Hat Display", system-ui, sans-serif; letter-spacing: .55em;
+}
+.lugar { margin: 0; padding: 0 20px; font: 700 19px/1.3 "Red Hat Display", system-ui, sans-serif; }
+
+.registro { margin: 16px 20px 0; }
+h2 { margin: 0 0 10px; font: 700 20px/1.3 "Red Hat Display", system-ui, sans-serif; }
+form { text-align: left; }
+form h2 { text-align: center; }
+label { display: block; margin: 0 0 4px; font-weight: 500; font-size: 14px; }
 input {
-  width: 100%; margin-bottom: 18px; padding: 14px; font: inherit; font-size: 17px;
-  color: var(--tinta); background: #fff; border: 1.5px solid #cfc8b6; border-radius: 10px;
+  width: 100%; margin-bottom: 10px; padding: 10px 12px; font: inherit; font-size: 17px;
+  color: var(--noche); background: var(--blanco); border: 2px solid transparent; border-radius: 10px;
 }
-input:focus { outline: 3px solid var(--mostaza); outline-offset: 1px; border-color: transparent; }
-input[aria-invalid="true"] { border-color: #b3261e; }
-input#acompanante { margin-bottom: 6px; }
-.ayuda { margin: 0 0 20px; font-size: 13px; color: var(--gris); }
-.error { margin: 0 0 16px; padding: 12px; border-radius: 10px; background: #fdecea; color: #8c1d18; font-size: 14px; }
-button {
-  width: 100%; padding: 16px; border: 0; border-radius: 10px; cursor: pointer;
-  background: var(--mostaza); color: var(--tinta);
-  font: 700 17px "Red Hat Display", system-ui, sans-serif;
+input:focus { outline: 3px solid var(--azul-luz); outline-offset: 2px; }
+input[aria-invalid="true"] { border-color: #ff6b6b; }
+input#acompanante { margin-bottom: 4px; }
+.ayuda { margin: 0 0 14px; font-size: 12px; color: var(--plata); }
+.error { margin: 0 0 16px; padding: 12px; border-radius: 10px; background: #ffe9e7; color: #8c1d18; font-size: 14px; }
+button { width: 100%; cursor: pointer; }
+#enviar, #otro {
+  padding: 12px; border: 1px solid var(--azul-luz); border-radius: 999px;
+  background: var(--azul); color: var(--blanco);
+  font: 700 18px "Red Hat Display", system-ui, sans-serif; letter-spacing: .03em;
 }
-button:hover { background: var(--mostaza-claro); }
-button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+#enviar:hover { background: #0a52bd; }
+button:focus-visible { outline: 3px solid var(--blanco); outline-offset: 2px; }
 button:disabled { opacity: .6; cursor: wait; }
-button.secundario { background: transparent; border: 1.5px solid var(--tinta); }
-button.secundario:hover { background: #f3ecd8; }
-.privacidad { margin: 14px 0 0; text-align: center; font-size: 12px; color: var(--gris); }
-.exito { text-align: center; }
+#otro { background: transparent; border-color: var(--blanco); }
+#otro:hover { background: var(--azul-hondo); }
+.privacidad { margin: 8px 0 0; text-align: center; font-size: 12px; color: var(--plata); }
 .exito:focus { outline: none; }
 .check {
-  width: 64px; height: 64px; margin: 4px auto 16px; border-radius: 50%;
-  background: var(--mostaza); font: 700 34px/64px system-ui, sans-serif;
+  width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%;
+  background: var(--azul); box-shadow: 0 0 28px var(--azul-luz); font: 700 34px/64px system-ui, sans-serif;
 }
 .exito h2 { margin-bottom: 8px; }
 #exito-nombres { margin: 0 0 24px; white-space: pre-line; overflow-wrap: anywhere; }
-.idiomas { display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; }
-.idiomas button {
-  width: auto; padding: 8px 16px; border: 1px solid var(--mostaza); border-radius: 999px;
-  background: transparent; color: var(--papel); font-size: 14px;
-}
-.idiomas button:hover { background: rgb(212 166 42 / .25); }
-.idiomas button[aria-pressed="true"] { background: var(--mostaza); color: var(--tinta); }
-.idiomas button:focus-visible { outline: 3px solid var(--papel); }
+
+#logo { display: block; width: 84px; height: auto; margin: 14px auto 0; }
