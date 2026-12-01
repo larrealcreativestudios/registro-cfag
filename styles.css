@@ -1,0 +1,73 @@
+:root {
+  --fondo: #14130f;
+  --mostaza: #d4a62a;
+  --mostaza-claro: #e8c04f;
+  --papel: #fffdf7;
+  --tinta: #1c1a14;
+  --gris: #6b665a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: radial-gradient(circle at 50% -10%, #4a3c12 0%, var(--fondo) 55%);
+  background-color: var(--fondo);
+  color: var(--papel);
+  font: 400 16px/1.5 "Red Hat Text", system-ui, sans-serif;
+}
+main { max-width: 440px; margin: 0 auto; padding: 32px 20px 40px; }
+header { text-align: center; margin-bottom: 24px; }
+#logo { max-width: 220px; max-height: 110px; margin: 0 auto 16px; display: block; }
+#marca {
+  margin: 0 0 16px; font: 700 13px/1.4 "Red Hat Display", system-ui, sans-serif;
+  letter-spacing: .16em; text-transform: uppercase;
+}
+#marca span { display: block; color: var(--mostaza-claro); }
+h1 { margin: 0; font: 900 32px/1.15 "Red Hat Display", system-ui, sans-serif; text-wrap: balance; }
+#anfitrion { margin: 8px 0 0; font-size: 15px; }
+#detalles { margin: 10px 0 0; color: var(--mostaza-claro); font-weight: 500; }
+.tarjeta {
+  background: var(--papel); color: var(--tinta); border-radius: 18px;
+  border-top: 6px solid var(--mostaza); padding: 24px 20px;
+  box-shadow: 0 20px 50px rgb(0 0 0 / .35);
+}
+h2 { margin: 0 0 18px; font: 700 20px/1.3 "Red Hat Display", system-ui, sans-serif; }
+label { display: block; margin: 0 0 6px; font-weight: 700; font-size: 14px; }
+input {
+  width: 100%; margin-bottom: 18px; padding: 14px; font: inherit; font-size: 17px;
+  color: var(--tinta); background: #fff; border: 1.5px solid #cfc8b6; border-radius: 10px;
+}
+input:focus { outline: 3px solid var(--mostaza); outline-offset: 1px; border-color: transparent; }
+input[aria-invalid="true"] { border-color: #b3261e; }
+input#acompanante { margin-bottom: 6px; }
+.ayuda { margin: 0 0 20px; font-size: 13px; color: var(--gris); }
+.error { margin: 0 0 16px; padding: 12px; border-radius: 10px; background: #fdecea; color: #8c1d18; font-size: 14px; }
+button {
+  width: 100%; padding: 16px; border: 0; border-radius: 10px; cursor: pointer;
+  background: var(--mostaza); color: var(--tinta);
+  font: 700 17px "Red Hat Display", system-ui, sans-serif;
+}
+button:hover { background: var(--mostaza-claro); }
+button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+button:disabled { opacity: .6; cursor: wait; }
+button.secundario { background: transparent; border: 1.5px solid var(--tinta); }
+button.secundario:hover { background: #f3ecd8; }
+.privacidad { margin: 14px 0 0; text-align: center; font-size: 12px; color: var(--gris); }
+.exito { text-align: center; }
+.exito:focus { outline: none; }
+.check {
+  width: 64px; height: 64px; margin: 4px auto 16px; border-radius: 50%;
+  background: var(--mostaza); font: 700 34px/64px system-ui, sans-serif;
+}
+.exito h2 { margin-bottom: 8px; }
+#exito-nombres { margin: 0 0 24px; white-space: pre-line; overflow-wrap: anywhere; }
+.idiomas { display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; }
+.idiomas button {
+  width: auto; padding: 8px 16px; border: 1px solid var(--mostaza); border-radius: 999px;
+  background: transparent; color: var(--papel); font-size: 14px;
+}
+.idiomas button:hover { background: rgb(212 166 42 / .25); }
+.idiomas button[aria-pressed="true"] { background: var(--mostaza); color: var(--tinta); }
+.idiomas button:focus-visible { outline: 3px solid var(--papel); }
