@@ -19,6 +19,12 @@ Solo se puede registrar quien abre el enlace con la clave (`.../#k=...`), el del
 La clave está en Supabase (`privado.claves_evento`), nunca en este repositorio.
 Para ver el enlace, ejecuta en el editor SQL el último `select` de `supabase/schema.sql`.
 
+## Panel en vivo
+
+`panel.html` muestra total, nombres, faltantes y permite descargar la lista (solo lectura).
+Requiere su propia clave, creada con `supabase/panel.sql`.
+Para ver quién falta, carga los invitados en `privado.invitados` (`evento`, `nombre`).
+
 ## Otro evento
 
 Cambia los datos y `EVENTO_ID` en `config.js`, sustituye ese mismo identificador

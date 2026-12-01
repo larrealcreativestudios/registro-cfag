@@ -1,0 +1,32 @@
+:root { --noche: #00081f; --fila: #0a1540; --azul: #0b5fd9; --azul-luz: #2e81ff; --blanco: #fff; --plata: #c3cbe0; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--noche); }
+body { margin: 0; color: var(--blanco); font: 400 16px/1.5 "Red Hat Text", system-ui, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; }
+header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+header img { width: 72px; height: auto; }
+h1 { margin: 0; font: 800 24px/1.2 "Red Hat Display", system-ui, sans-serif; }
+header p { margin: 2px 0 0; color: var(--plata); font-size: 14px; }
+h2 { font: 700 20px "Red Hat Display", system-ui, sans-serif; }
+.totales { border-top: 2px solid var(--plata); border-bottom: 2px solid var(--plata); padding: 12px 0; text-align: center; }
+.totales p { margin: 0; }
+.total strong { display: block; font: 800 64px/1.05 "Red Hat Display", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+#detalle { color: var(--plata); font-size: 14px; }
+#estado { margin: 8px 0 16px; text-align: center; font-size: 13px; color: var(--plata); }
+#estado.error { color: #ffb4ac; }
+button { cursor: pointer; font: 700 15px "Red Hat Display", system-ui, sans-serif; color: var(--blanco); border: 1px solid var(--azul-luz); border-radius: 999px; background: transparent; padding: 10px 16px; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--blanco); outline-offset: 2px; }
+.pestanas { display: flex; gap: 8px; margin-bottom: 12px; }
+.pestanas button { flex: 1; }
+.pestanas button[aria-pressed="true"] { background: var(--azul); }
+.herramientas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+input { flex: 1 1 200px; padding: 10px 14px; font: inherit; border: 0; border-radius: 10px; color: var(--noche); background: var(--blanco); }
+#descargar { flex: 1 0 auto; }
+#aviso { margin: 16px 0; color: var(--plata); text-align: center; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 12px; border-radius: 8px; overflow-wrap: anywhere; }
+li:nth-child(odd) { background: var(--fila); }
+li strong { display: block; font-weight: 700; }
+li span { display: block; color: var(--plata); font-size: 14px; }
+li time { color: var(--plata); font-size: 13px; white-space: nowrap; text-align: right; }

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#00081f">
+<title>Asistencia en vivo · Christmas Party CFAG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css?v=1">
+</head>
+<body>
+<main>
+  <header>
+    <img src="assets/logo-cfag.png" width="600" height="306" alt="CFAG">
+    <div>
+      <h1>Asistencia en vivo</h1>
+      <p>Christmas Party, Aloft Lake Nona</p>
+    </div>
+  </header>
+
+  <section id="privado" hidden>
+    <h2>Enlace privado</h2>
+    <p>Pide al equipo del evento el enlace completo del panel.</p>
+  </section>
+
+  <p id="cargando">Cargando la lista…</p>
+
+  <div id="panel" hidden>
+    <section class="totales" aria-label="Totales">
+      <p class="total"><strong id="total">0</strong> personas registradas</p>
+      <p id="detalle"></p>
+    </section>
+
+    <p id="estado" role="status"></p>
+
+    <div class="pestanas" role="group" aria-label="Vista">
+      <button type="button" data-vista="registrados" aria-pressed="true">Registrados</button>
+      <button type="button" data-vista="faltan" aria-pressed="false">Faltan</button>
+    </div>
+
+    <div class="herramientas">
+      <input id="buscar" type="search" placeholder="Buscar por nombre" aria-label="Buscar por nombre">
+      <button id="descargar" type="button">Descargar lista</button>
+    </div>
+
+    <p id="aviso" hidden></p>
+    <ul id="lista"></ul>
+  </div>
+</main>
+<script src="config.js?v=5"></script>
+<script src="panel.js?v=1"></script>
+</body>
+</html>
