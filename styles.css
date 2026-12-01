@@ -74,3 +74,4 @@ button:disabled { opacity: .6; cursor: wait; }
 #exito-nombres { margin: 0 0 24px; white-space: pre-line; overflow-wrap: anywhere; }
 
 #logo { display: block; width: 84px; height: auto; margin: 14px auto 0; }
+#privado p { margin: 0 0 12px; color: var(--plata); }

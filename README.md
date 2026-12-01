@@ -13,7 +13,13 @@ Los invitados escanean un QR y escriben su nombre y el de su acompañante.
 En Supabase: **Table Editor → registros_eventos** (lista, exportable a CSV)
 y **resumen_asistencia** (total de personas).
 
+## Registro privado
+
+Solo se puede registrar quien abre el enlace con la clave (`.../#k=...`), el del QR.
+La clave está en Supabase (`privado.claves_evento`), nunca en este repositorio.
+Para ver el enlace, ejecuta en el editor SQL el último `select` de `supabase/schema.sql`.
+
 ## Otro evento
 
-Cambia los datos en `config.js` y el valor de `EVENTO_ID`, y actualiza ese mismo
-valor en la política `registro publico` de `supabase/schema.sql` (ejecútalo otra vez).
+Cambia los datos y `EVENTO_ID` en `config.js`, sustituye ese mismo identificador
+en las últimas líneas de `supabase/schema.sql` y ejecútalas para crear su clave.

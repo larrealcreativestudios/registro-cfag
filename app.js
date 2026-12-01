@@ -25,6 +25,8 @@
       duplicado: "That name is already registered",
       duplicadoTexto: "If you need to change your guest, please tell us at the check-in table.",
       invitado: "Guest",
+      privadoTitulo: "Private registration",
+      privadoTexto: "To register, scan the QR code for the event.",
     },
     es: {
       titulo: "Registra tu asistencia",
@@ -43,6 +45,8 @@
       duplicado: "Ese nombre ya estaba registrado",
       duplicadoTexto: "Si necesitas cambiar tu acompañante, avisa en la mesa de entrada.",
       invitado: "Acompañante",
+      privadoTitulo: "Registro privado",
+      privadoTexto: "Para registrarte, escanea el código QR del evento.",
     },
   };
 
@@ -96,32 +100,59 @@
     $("exito").focus();
   }
 
-  async function guardar(registro) {
-    const headers = {
-      apikey: C.SUPABASE_KEY,
-      "Content-Type": "application/json",
-      Prefer: "return=minimal",
-    };
+  // La clave del evento viaja en la parte "#k=..." del enlace del QR.
+  const clave = new URLSearchParams(location.hash.slice(1)).get("k") || "";
+  const configurado = Boolean(C.SUPABASE_URL && C.SUPABASE_KEY);
+
+  async function llamar(funcion, datos) {
+    const headers = { apikey: C.SUPABASE_KEY, "Content-Type": "application/json" };
     // Las claves antiguas (JWT) también van en Authorization.
     if (C.SUPABASE_KEY.startsWith("eyJ")) headers.Authorization = "Bearer " + C.SUPABASE_KEY;
 
     const control = new AbortController();
     const limite = setTimeout(() => control.abort(), 15000);
     try {
-      const res = await fetch(C.SUPABASE_URL + "/rest/v1/registros_eventos", {
+      const res = await fetch(C.SUPABASE_URL + "/rest/v1/rpc/" + funcion, {
         method: "POST",
         headers,
-        body: JSON.stringify(registro),
+        body: JSON.stringify(datos),
         signal: control.signal,
       });
-      if (res.ok) return "ok";
-      const cuerpo = await res.json().catch(() => ({}));
-      if (cuerpo.code === "23505") return "duplicado";
-      throw new Error("HTTP " + res.status);
+      const cuerpo = await res.json().catch(() => null);
+      return { ok: res.ok, cuerpo };
     } finally {
       clearTimeout(limite);
     }
   }
+
+  async function guardar(yo, otro) {
+    const { ok, cuerpo } = await llamar("registrar_asistencia", {
+      p_evento: C.EVENTO_ID, p_clave: clave, p_nombre: yo, p_acompanante: otro || null,
+    });
+    if (ok) return "ok";
+    if (cuerpo?.code === "23505") return "duplicado";
+    if (cuerpo?.message === "clave no valida") return "privado";
+    throw new Error("registro rechazado");
+  }
+
+  function mostrarPrivado() {
+    form.hidden = true;
+    $("exito").hidden = true;
+    $("privado").hidden = false;
+  }
+
+  async function abrir() {
+    if (!clave) return mostrarPrivado();
+    try {
+      const { ok, cuerpo } = await llamar("clave_valida", { p_evento: C.EVENTO_ID, p_clave: clave });
+      if (ok && cuerpo === false) return mostrarPrivado();
+    } catch {
+      // Sin conexión para comprobar: se muestra el formulario y la base de datos decide al enviar.
+    }
+    form.hidden = false;
+  }
+
+  window.addEventListener("hashchange", () => location.reload());
 
   form.addEventListener("submit", async (evento) => {
     evento.preventDefault();
@@ -135,13 +166,14 @@
     const otro = limpiar(acompanante.value);
     if (yo.length < 2) return mostrarError("faltaNombre", nombre);
     if (otro && otro.length < 2) return mostrarError("faltaAcompanante", acompanante);
-    if (!C.SUPABASE_URL || !C.SUPABASE_KEY) return mostrarError("inactivo");
+    if (!configurado) return mostrarError("inactivo");
 
     enviando = true;
     boton.disabled = true;
     pintar();
     try {
-      const resultado = await guardar({ evento: C.EVENTO_ID, nombre: yo, acompanante: otro || null });
+      const resultado = await guardar(yo, otro);
+      if (resultado === "privado") return mostrarPrivado();
       mostrarExito({ yo, otro, duplicado: resultado === "duplicado" });
     } catch {
       mostrarError("fallo");
@@ -159,4 +191,7 @@
     form.hidden = false;
     nombre.focus();
   });
+
+  if (configurado) abrir();
+  else form.hidden = false;
 })();

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <main>
@@ -26,7 +26,12 @@
   <p id="lugar" class="lugar"></p>
 
   <section class="registro">
-    <form id="formulario" novalidate>
+    <div id="privado" role="status" hidden>
+      <h2 data-t="privadoTitulo"></h2>
+      <p data-t="privadoTexto"></p>
+    </div>
+
+    <form id="formulario" novalidate hidden>
       <h2 data-t="titulo"></h2>
 
       <label for="nombre" data-t="nombre"></label>
@@ -52,7 +57,7 @@
 
   <img id="logo" src="assets/logo-cfag.png" width="600" height="306" alt="Central Florida Advisor Group (CFAG)">
 </main>
-<script src="config.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="config.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
