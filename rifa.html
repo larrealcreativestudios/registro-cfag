@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#00081f">
+<title>Rifa · Christmas Party CFAG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="rifa.css?v=2">
+</head>
+<body>
+<main>
+  <header>
+    <img src="assets/logo-cfag.png" id="logo" width="600" height="306" alt="CFAG">
+    <h1>Rifa Christmas Party</h1>
+  </header>
+
+  <section id="privado" hidden>
+    <h2>Enlace privado</h2>
+    <p>Abre la rifa con el enlace completo que te dio la organizadora.</p>
+  </section>
+
+  <p id="cargando">Cargando los nombres…</p>
+
+  <div id="app" hidden>
+    <section class="escenario">
+      <div class="rueda-caja">
+        <svg class="puntero" viewBox="0 0 40 48" aria-hidden="true"><path d="M20 46 3 6a4 4 0 0 1 3.7-5.5h26.6A4 4 0 0 1 37 6z" fill="#fff" stroke="#00081f" stroke-width="3"/></svg>
+        <canvas id="rueda" role="img" aria-label="Ruleta con los nombres de los participantes"></canvas>
+        <p id="vacio" hidden></p>
+      </div>
+      <button id="girar" type="button">Sortear</button>
+    </section>
+
+    <aside>
+      <p class="cuenta"><strong id="restan">0</strong> <span id="restan-texto">nombres en la ruleta</span></p>
+      <label class="opcion"><input id="acomp" type="checkbox" checked> Incluir acompañantes</label>
+      <p id="estado" role="status"></p>
+
+      <h2>Ganadores</h2>
+      <p id="sin-ganadores">Todavía no hay ganadores.</p>
+      <ol id="ganadores"></ol>
+
+      <div class="acciones">
+        <button id="bajar" type="button">Descargar ganadores</button>
+        <button id="reiniciar" type="button">Reiniciar sorteos</button>
+      </div>
+    </aside>
+  </div>
+
+  <dialog id="ganador" aria-labelledby="g-titulo">
+    <p id="g-titulo">¡Tenemos ganador!</p>
+    <p id="g-nombre"></p>
+    <p id="g-nota"></p>
+    <div class="botones">
+      <button id="g-listo" type="button" autofocus>Listo</button>
+      <button id="g-ausente" type="button">No está presente, sortear otro</button>
+    </div>
+  </dialog>
+</main>
+<script src="config.js?v=5"></script>
+<script src="rifa.js?v=1"></script>
+</body>
+</html>

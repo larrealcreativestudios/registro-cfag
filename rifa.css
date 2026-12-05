@@ -1,0 +1,53 @@
+:root { --noche: #00081f; --fila: #0a1540; --azul: #0b5fd9; --azul-luz: #2e81ff; --blanco: #fff; --plata: #c3cbe0; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--noche); }
+body { margin: 0; color: var(--blanco); font: 400 16px/1.5 "Red Hat Text", system-ui, sans-serif; }
+main { max-width: 1280px; margin: 0 auto; padding: 16px 20px 32px; }
+header { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+#logo { width: 64px; height: auto; }
+h1 { margin: 0; font: 800 clamp(22px, 3vw, 32px)/1.2 "Red Hat Display", system-ui, sans-serif; }
+h2 { margin: 24px 0 8px; font: 700 20px "Red Hat Display", system-ui, sans-serif; }
+#cargando, #privado p { color: var(--plata); }
+
+#app { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 960px) { #app { grid-template-columns: minmax(0, 1fr) 340px; } }
+
+.escenario { padding-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.rueda-caja { position: relative; width: min(100%, 80vh, 820px); aspect-ratio: 1; }
+#rueda { width: 100%; height: 100%; display: block; }
+.puntero { position: absolute; top: -34px; left: 50%; width: 44px; height: 52px; transform: translateX(-50%); z-index: 2; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
+#vacio { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 20%; text-align: center; font: 700 22px "Red Hat Display", system-ui, sans-serif; color: var(--plata); }
+
+button { cursor: pointer; font: 700 16px "Red Hat Display", system-ui, sans-serif; color: var(--blanco); border: 1px solid var(--azul-luz); border-radius: 999px; background: transparent; padding: 10px 18px; min-height: 44px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--blanco); outline-offset: 2px; }
+#girar { background: var(--azul); font-size: 26px; padding: 14px 64px; min-height: 60px; }
+#girar:not(:disabled):hover { background: var(--azul-luz); }
+
+.cuenta { margin: 0; font-size: 18px; color: var(--plata); }
+.cuenta strong { font: 800 40px "Red Hat Display", system-ui, sans-serif; color: var(--blanco); font-variant-numeric: tabular-nums; }
+.opcion { display: flex; align-items: center; gap: 10px; margin-top: 8px; min-height: 44px; }
+.opcion input { width: 22px; height: 22px; accent-color: var(--azul); }
+#estado { margin: 4px 0 0; font-size: 13px; color: var(--plata); }
+#estado.error { color: #ffb4ac; }
+#sin-ganadores { margin: 0; color: var(--plata); }
+ol { list-style: none; margin: 0; padding: 0; counter-reset: g; max-height: 46vh; overflow-y: auto; }
+li { counter-increment: g; display: flex; gap: 10px; align-items: baseline; padding: 8px 10px; border-radius: 8px; overflow-wrap: anywhere; }
+li:nth-child(odd) { background: var(--fila); }
+li::before { content: counter(g) "."; color: var(--plata); min-width: 2ch; font-variant-numeric: tabular-nums; }
+li b { font-weight: 700; }
+li small { display: block; color: var(--plata); font-size: 13px; }
+li.ausente b { text-decoration: line-through; color: var(--plata); }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.acciones button { flex: 1 1 140px; }
+
+dialog { width: min(92vw, 900px); border: 2px solid var(--azul-luz); border-radius: 24px; padding: 40px 24px; text-align: center; color: var(--blanco); background: radial-gradient(circle at 50% 0, #0b3fb8, var(--noche) 70%); box-shadow: 0 0 80px 10px rgba(46,129,255,.5); }
+dialog::backdrop { background: rgba(0, 8, 31, .85); }
+#g-titulo { margin: 0; font: 700 clamp(20px, 3vw, 30px) "Red Hat Display", system-ui, sans-serif; color: var(--plata); }
+#g-nombre { margin: 12px 0; font: 800 clamp(40px, 9vw, 104px)/1.05 "Red Hat Display", system-ui, sans-serif; overflow-wrap: anywhere; }
+#g-nota { margin: 0 0 24px; min-height: 1.5em; font-size: 22px; color: var(--plata); }
+.botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.botones #g-listo { background: var(--azul); padding-inline: 40px; }
+@media (prefers-reduced-motion: no-preference) { dialog[open] { animation: aparece .5s ease-out; } }
+@keyframes aparece { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
