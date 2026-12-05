@@ -27,7 +27,7 @@ Para ver quién falta, carga los invitados en `privado.invitados` (`evento`, `no
 
 ## Rifa
 
-`rifa.html` es una ruleta con los nombres registrados (y, si se quiere, sus acompañantes).
+`rifa.html` es una ruleta con los nombres de los invitados registrados (los acompañantes no participan).
 Usa la misma clave del panel en el enlace (`rifa.html#k=...`) y no necesita cambios en Supabase.
 Cada sorteo toma la lista actual, elige con un número aleatorio seguro y no repite ganadores
 (se guardan en el navegador donde se hace el sorteo).

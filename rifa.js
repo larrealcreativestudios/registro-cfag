@@ -28,7 +28,7 @@
   const guardar = () => { try { localStorage.setItem(GUARDA, JSON.stringify(ganadores)); } catch {} };
 
   // Cada nombre cuenta una sola vez, aunque aparezca dos veces en el registro.
-  function listaCompleta(datos, conAcomp) {
+  function listaCompleta(datos) {
     const vistos = new Set();
     const salida = [];
     const sumar = (nombre, nota) => {
@@ -37,17 +37,14 @@
       vistos.add(id);
       salida.push({ id, nombre: nombre.replace(/\s+/g, " ").trim(), nota });
     };
-    for (const r of [...datos].reverse()) {
-      sumar(r.nombre, "");
-      if (conAcomp && r.acompanante) sumar(r.acompanante, "Acompañante de " + r.nombre.replace(/\s+/g, " ").trim());
-    }
+    for (const r of [...datos].reverse()) sumar(r.nombre, "");   // solo los invitados principales, nunca los acompañantes
     return salida;
   }
 
   let registros = [];
   const disponibles = () => {
     const fuera = new Set(ganadores.map((g) => g.id));
-    return listaCompleta(registros, $("acomp").checked).filter((p) => !fuera.has(p.id));
+    return listaCompleta(registros).filter((p) => !fuera.has(p.id));
   };
 
   function dibujar(angulo = giro, lista = enRueda) {
@@ -153,7 +150,7 @@
       if (cuerpo?.message === "clave no valida") { sinAcceso(); return false; }
       if (!res.ok) throw new Error("HTTP " + res.status);
       registros = cuerpo.registros;
-      personas = listaCompleta(registros, true);
+      personas = listaCompleta(registros);
       $("cargando").hidden = true;
       $("app").hidden = false;
       $("estado").className = "";
@@ -185,11 +182,10 @@
     if (girando) return;
     girando = true;
     $("girar").disabled = true;
-    $("acomp").disabled = true;
     clearTimeout(reloj);
     await traer();                 // toma también a quien se registró hace un momento
     const lista = disponibles();
-    if (!lista.length) { girando = false; $("acomp").disabled = false; pintarLista(); refrescar(); return; }
+    if (!lista.length) { girando = false; pintarLista(); refrescar(); return; }
     enRueda = lista;
     const idx = azar(lista.length);
     const seg = (Math.PI * 2) / lista.length;
@@ -211,7 +207,6 @@
     ganadores.push(g);
     guardar();
     girando = false;
-    $("acomp").disabled = false;
     pintarLista(false);
     mostrarGanador(g);
     refrescar();
@@ -226,7 +221,6 @@
     $("ganador").close();
     sortear();
   });
-  $("acomp").addEventListener("change", pintarLista);
 
   let sospecha;
   $("reiniciar").addEventListener("click", (e) => {
